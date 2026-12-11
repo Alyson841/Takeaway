@@ -67,7 +67,7 @@ section{padding:55px 6%}.heading h2{font-size:30px}
 }
 </style>
 </head>
-<body>
+ <body>
 <header>
 <div class="logo">THE GATSBYHOUSE.</div>
 <button class="menu-toggle" onclick="toggleMenu()" aria-label="Open navigation">☰</button>
@@ -133,6 +133,17 @@ function filterMenu(category,button){
  button.classList.add("active");
  cards.forEach(card=>{card.style.display=category==="all"||card.dataset.category===category?"block":"none"});
 }
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://patlnljienwddqkrhjce.supabase.co";
+const SUPABASE_KEY = "sb_publishable_0EOparqST_LchQb9E1oHHg_gim9PMdf";
+
+const supabaseClient = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 </script>
 </body>
 </html>
