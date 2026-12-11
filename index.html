@@ -82,8 +82,9 @@ section{padding:55px 6%}.heading h2{font-size:30px}
 }
 
 .basket-section h3 {
-  color: #211b15;
+  color: #fff4e6;
   margin: 20px 0 12px;
+}
 }
 
 #cart-items,
@@ -224,9 +225,6 @@ section{padding:55px 6%}.heading h2{font-size:30px}
 
 </div>
 </section>
-  </div>
-</div>
- </section>
 
 <section id="basket" class="basket-section">
   <h2>YOUR ORDER</h2>
@@ -358,6 +356,55 @@ const supabaseClient = supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+ async function placeOrder() {
+  const name = document.getElementById("customer-name").value.trim();
+  const phone = document.getElementById("customer-phone").value.trim();
+  const orderType = document.getElementById("order-type").value;
+  const address = document.getElementById("delivery-address").value.trim();
+  const message = document.getElementById("order-message");
+
+  if (cart.length === 0) {
+    message.textContent = "Please add food to your basket first.";
+    return;
+  }
+
+  if (!name || !phone) {
+    message.textContent = "Please enter your name and phone number.";
+    return;
+  }
+
+  if (orderType === "Delivery" && !address) {
+    message.textContent = "Please enter your delivery address.";
+    return;
+  }
+
+  const { data, error } = await supabaseClient
+    .from("orders")
+    .insert([{
+      customer_name: name,
+      phone: phone,
+      order_type: orderType,
+      items: cart,
+      total: 0
+    }])
+    .select("order_number")
+    .single();
+
+  if (error) {
+    message.textContent = "Sorry, your order could not be placed. Please try again.";
+    console.error(error);
+    return;
+  }
+
+  message.textContent = "Order received! Your order number is " + data.order_number;
+
+  cart = [];
+  displayCart();
+
+  document.getElementById("customer-name").value = "";
+  document.getElementById("customer-phone").value = "";
+  document.getElementById("delivery-address").value = "";
+}
 </script>
 
 </body>
