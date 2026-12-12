@@ -52,6 +52,7 @@ footer{text-align:center;padding:20px;background:#17130f;color:white}
 <main id="dashboard" style="display:none;">
  <h1>Shop order dashboard</h1>
  <p class="muted">Orders placed in the customer demo in this same browser appear here.</p>
+ <p class="muted">Orders placed in the customer demo in this same browser appear here.</p>
 
  <div class="stats">
   <div class="stat">Total orders<strong id="total">0</strong></div>
@@ -168,6 +169,7 @@ function render(orders) {
 
       <p><b>Customer:</b> ${safe(o.customer_name)}</p>
       <p><b>Phone:</b> ${safe(o.phone)}</p>
+      <p><b>Delivery address:</b> ${safe(o.delivery_address || "Collection / Not supplied")}</p>
       <p><b>Order time:</b> ${safe(o.created_at)}</p>
 
       <p><b>Items:</b> ${(o.items || []).map(i =>
