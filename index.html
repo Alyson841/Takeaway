@@ -489,6 +489,68 @@ const supabaseClient = supabase.createClient(
   document.getElementById("customer-phone").value = "";
   document.getElementById("delivery-address").value = "";
 }
+ 
+async function trackOrder() {
+  const number = document
+    .getElementById("tracking-number")
+    .value.trim();
+
+  const result = document.getElementById("tracking-result");
+
+  if (!number) {
+    result.textContent = "Please enter your order number.";
+    return;
+  }
+
+  result.textContent = "Looking up your order...";
+
+  const { data, error } = await supabaseClient.rpc(
+    "track_customer_order",
+    { p_order_number: number }
+  );
+
+  if (error) {
+    console.error(error);
+    result.textContent = "Unable to track your order. Please try again.";
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    result.textContent = "Order not found. Please check your order number.";
+    return;
+  }
+
+  const order = data[0];
+
+  const steps = [
+    "Order received",
+    "Preparing your food",
+    order.order_type === "Delivery"
+      ? "Out for delivery"
+      : "Ready for collection",
+    order.order_type === "Delivery"
+      ? "Delivered"
+      : "Collected"
+  ];
+
+  const status = order.order_status;
+  const currentStep = steps.indexOf(status);
+
+  result.innerHTML = `
+    <h3>Order ${order.order_number}</h3>
+    <p><strong>Current status: ${status}</strong></p>
+    <div style="text-align:left;max-width:350px;margin:20px auto;">
+      ${steps.map((step, index) => `
+        <p style="padding:12px;border-left:4px solid ${
+          index <= currentStep ? "#ff8a00" : "#777"
+        };color:${index <= currentStep ? "#fff4e6" : "#aaa"};">
+          ${index <= currentStep ? "✓" : "○"} ${step}
+        </p>
+      `).join("")}
+    </div>
+  `;
+}
+
 </script>
 
 </body>
