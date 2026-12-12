@@ -311,9 +311,8 @@ function addToCart(name) {
   if (existing) {
     existing.quantity++;
   } else {
-    cart.push({name: name, quantity: 1});
-  }
-
+    cart.push({name: name, quantity: 1, price: getItemPrice(name)});
+ }
   displayCart();
 
   document.getElementById("basket").scrollIntoView({
