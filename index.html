@@ -313,7 +313,7 @@ function displayCart() {
     <div class="cart-item">
       <strong>${item.name}</strong>
       <button onclick="changeQuantity(${index}, -1)">−</button>
-      ${item.quantity}
+      <span class="quantity">${item.quantity}</span>
       <button onclick="changeQuantity(${index}, 1)">+</button>
       <button onclick="removeItem(${index})">Remove</button>
     </div>
