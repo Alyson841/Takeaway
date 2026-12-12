@@ -346,7 +346,79 @@ function removeItem(index) {
   displayCart();
 }
 </script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://patlnljienwddqkrhjce.supabase.co";
+const SUPABASE_KEY = "sb_publishable_0EOparqST_LchQb9E1oHHg_gim9PMdf";
+
+const supabaseClient = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function placeOrder() {
+  const name = document.getElementById("customer-name").value.trim();
+  const phone = document.getElementById("customer-phone").value.trim();
+  const orderType = document.getElementById("order-type").value;
+  const address = document.getElementById("delivery-address").value.trim();
+  const message = document.getElementById("order-message");
+
+  if (cart.length === 0) {
+    message.textContent = "Please add food to your basket first.";
+    return;
+  }
+
+  if (!name || !phone) {
+    message.textContent = "Please enter your name and phone number.";
+    return;
+  }
+
+  if (orderType === "Delivery" && !address) {
+    message.textContent = "Please enter your delivery address.";
+    return;
+  }
+
+  const button = document.querySelector(
+    '.basket-section > button'
+  );
+
+  button.disabled = true;
+  button.textContent = "SENDING ORDER...";
+  message.textContent = "Please wait while we send your order.";
+
+  const { data, error } = await supabaseClient.rpc(
+    "place_customer_order",
+    {
+      p_customer_name: name,
+      p_phone: phone,
+      p_order_type: orderType,
+      p_items: cart,
+      p_delivery_address: address || null
+    }
+  );
+
+  button.disabled = false;
+  button.textContent = "PLACE MY ORDER";
+
+  if (error) {
+    console.error("Order error:", error);
+    message.textContent =
+      "Order not placed: " + error.message;
+    return;
+  }
+
+  message.textContent =
+    "Order received! Your order number is " + data;
+
+  cart = [];
+  displayCart();
+
+  document.getElementById("customer-name").value = "";
+  document.getElementById("customer-phone").value = "";
+  document.getElementById("delivery-address").value = "";
+}
+</script>
 
 <script>
 const SUPABASE_URL = "https://patlnljienwddqkrhjce.supabase.co";
